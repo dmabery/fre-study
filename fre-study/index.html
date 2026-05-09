@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRE Study</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;background:#f5f3ee;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem}
+  #app{width:100%;max-width:620px}
+  .card{background:#fff;border:1px solid #e0dcd4;border-radius:12px;padding:2rem}
+  .badge{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#888;border:1px solid #e0dcd4;border-radius:6px;padding:3px 10px;margin-bottom:1rem}
+  h1{font-size:28px;font-weight:400;color:#1a1a1a;line-height:1.2;margin-bottom:.75rem}
+  h2{font-size:22px;font-weight:400;color:#1a1a1a;margin-bottom:1rem}
+  p.sub{font-family:system-ui,sans-serif;font-size:15px;color:#666;line-height:1.6;margin-bottom:1.5rem}
+  hr{border:none;border-top:1px solid #e8e4de;margin:1.5rem 0}
+  .lbl{font-family:system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;margin-bottom:8px}
+  .size-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+  button{font-family:system-ui,sans-serif;cursor:pointer;transition:all .15s}
+  .btn{padding:8px 18px;border-radius:8px;border:1px solid #d0ccc6;background:transparent;color:#333;font-size:14px}
+  .btn:hover{background:#f5f3ee}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;padding:10px 24px;font-size:15px}
+  .btn-primary:hover{background:#333}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn-sel{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .progress-wrap{margin-bottom:1.5rem}
+  .progress-meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:13px;color:#888;margin-bottom:6px}
+  .progress-bar{height:3px;background:#e8e4de;border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;background:#1a1a1a;border-radius:2px;transition:width .4s}
+  .rule-num{font-size:42px;font-weight:400;color:#1a1a1a;margin:8px 0 1.5rem;letter-spacing:-1px}
+  textarea{width:100%;min-height:150px;resize:vertical;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;padding:12px;border:1px solid #d0ccc6;border-radius:8px;background:#faf9f7;color:#1a1a1a}
+  textarea:focus{outline:none;border-color:#999}
+  .submit-row{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+  .hint{font-family:system-ui,sans-serif;font-size:12px;color:#aaa}
+  .err{font-family:system-ui,sans-serif;font-size:13px;color:#c0392b;margin-top:8px}
+  .grading-state{text-align:center;padding:3rem 0}
+  .spinner{display:inline-block;width:24px;height:24px;border:2px solid #e0dcd4;border-top-color:#1a1a1a;border-radius:50%;animation:spin .7s linear infinite;margin-bottom:1rem}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .grading-rule{font-size:32px;margin-bottom:.75rem}
+  .grading-txt{font-family:system-ui,sans-serif;font-size:14px;color:#888}
+  .score-ring{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+  .score-big{font-size:24px;font-weight:400;line-height:1}
+  .score-lbl{font-family:system-ui,sans-serif;font-size:10px;margin-top:2px}
+  .result-header{display:flex;gap:1.25rem;align-items:center;margin-bottom:1.25rem}
+  .result-rule{font-size:20px;font-weight:400;color:#1a1a1a}
+  .result-feedback{font-family:system-ui,sans-serif;font-size:13px;color:#666;margin-top:5px;line-height:1.5}
+  .text-box{background:#faf9f7;border:1px solid #e8e4de;border-radius:8px;padding:1rem;font-family:system-ui,sans-serif;font-size:14px;line-height:1.7;color:#333;white-space:pre-wrap;margin-bottom:1rem}
+  .text-box.muted{color:#888}
+  .next-row{display:flex;justify-content:flex-end;margin-top:1rem}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+  .stat-box{background:#faf9f7;border-radius:8px;padding:1rem;text-align:center}
+  .stat-n{font-size:30px;font-weight:400;font-family:Georgia,serif}
+  .stat-l{font-family:system-ui,sans-serif;font-size:12px;color:#888;margin-top:3px}
+  .score-list{margin-bottom:1.5rem}
+  .score-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0ede8;font-family:system-ui,sans-serif;font-size:13px}
+  .score-row:last-child{border-bottom:none}
+  .score-rule{font-family:Georgia,serif;min-width:120px;color:#1a1a1a}
+  .score-track{flex:1;height:4px;background:#e8e4de;border-radius:2px;overflow:hidden}
+  .score-fill{height:100%;border-radius:2px}
+  .score-pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;min-width:36px;text-align:center}
+  .btn-row{display:flex;gap:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ALL_RULES=[
+  "104(a)","104(b)","104(c)","104(d)","104(e)",
+  "401","402","403",
+  "404(a)(1)","404(a)(2)(A)","404(a)(2)(B)","404(a)(2)(C)","404(a)(3)",
+  "404(b)(1)","404(b)(2)","404(b)(3)",
+  "405(a)","405(b)","406","407",
+  "408(a)","408(b)","409",
+  "410(a)(1)","410(a)(2)","410(a)(3)","410(a)(4)","410(b)(1)","410(b)(2)",
+  "411",
+  "412(a)","412(b)(1)","412(b)(2)","412(c)(1)","412(c)(2)","412(c)(3)",
+  "413(a)","413(b)","413(c)","413(d)",
+  "414(a)","414(b)","414(c)","414(d)",
+  "606(a)","606(b)(1)","606(b)(2)(A)","606(b)(2)(B)",
+  "607","608(a)","608(b)",
+  "609(a)(1)","609(a)(2)","609(b)","609(c)","609(d)","609(e)",
+  "801(d)(1)(A)","801(d)(1)(B)","801(d)(1)(C)",
+  "801(d)(2)(A)","801(d)(2)(B)","801(d)(2)(C)","801(d)(2)(D)","801(d)(2)(E)",
+  "804(a)(1)","804(a)(2)","804(a)(3)","804(a)(4)","804(a)(5)",
+  "804(b)(1)","804(b)(2)","804(b)(3)","804(b)(6)",
+  "803(1)","803(2)","803(3)","803(4)","803(5)","803(6)","803(7)","803(8)","803(10)",
+  "805","806","807","612","613",
+  "701","702","703","704","705"
+];
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function sc(n){return n>=80?'#16a37a':n>=60?'#d4831a':'#d04a2f'}
+function sl(n){return n>=90?'Excellent':n>=75?'Good':n>=55?'Fair':'Keep at it'}
+
+let st={screen:'home',queue:[],idx:0,scores:[],result:null,size:10};
+const app=document.getElementById('app');
+
+function render(){
+  app.innerHTML='';
+  ({home:renderHome,quiz:renderQuiz,grading:renderGrading,result:renderResult,summary:renderSummary}[st.screen]||renderHome)();
+}
+
+function renderHome(){
+  const d=document.createElement('div');
+  d.className='card';
+  d.innerHTML=`
+    <div class="badge">FRE Study</div>
+    <h1>Federal Rules<br>of Evidence</h1>
+    <p class="sub">${ALL_RULES.length} sub-rules across relevance, character evidence, hearsay, witnesses &amp; expert opinions. Type each rule from memory — get scored on accuracy.</p>
+    <hr>
+    <div class="lbl">Questions per session</div>
+    <div class="size-row" id="sizes"></div>
+    <button class="btn btn-primary" id="start">Start session →</button>
+  `;
+  app.appendChild(d);
+  const sr=document.getElementById('sizes');
+  [5,10,15,20,ALL_RULES.length].forEach(n=>{
+    const b=document.createElement('button');
+    b.className='btn'+(st.size===n?' btn-sel':'');
+    b.textContent=n===ALL_RULES.length?`All (${n})`:n;
+    b.onclick=()=>{st.size=n;render()};
+    sr.appendChild(b);
+  });
+  document.getElementById('start').onclick=startSession;
+}
+
+function renderQuiz(){
+  const rule=st.queue[st.idx];
+  const pct=Math.round((st.idx/st.queue.length)*100);
+  const avg=st.scores.length?Math.round(st.scores.reduce((s,r)=>s+r.score,0)/st.scores.length):null;
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>${st.idx+1} of ${st.queue.length}</span>
+        ${avg!==null?`<span>Running avg: <strong>${avg}</strong></span>`:''}
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+    <div class="badge">Recall this rule</div>
+    <div class="rule-num">FRE ${rule}</div>
+    <div class="lbl">Your answer</div>
+    <textarea id="ans" placeholder="Type the rule text from memory..."></textarea>
+    <div class="err" id="err" style="display:none"></div>
+    <div class="submit-row">
+      <span class="hint">Paraphrasing counts — focus on key concepts</span>
+      <button class="btn btn-primary" id="sub">Submit →</button>
+    </div>`;
+  wrap.appendChild(card);
+  app.appendChild(wrap);
+  const ta=document.getElementById('ans');
+  ta.focus();
+  document.getElementById('sub').onclick=()=>{
+    const val=ta.value.trim();
+    if(!val){
+      const e=document.getElementById('err');
+      e.textContent='Write something before submitting.';
+      e.style.display='block';
+      return;
+    }
+    gradeAnswer(val);
+  };
+}
+
+function renderGrading(){
+  const rule=st.queue[st.idx];
+  const pct=Math.round((st.idx/st.queue.length)*100);
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`
+    <div class="progress-wrap">
+      <div class="progress-meta"><span>${st.idx+1} of ${st.queue.length}</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+    <div class="grading-state">
+      <div class="grading-rule">FRE ${rule}</div>
+      <div class="spinner"></div>
+      <div class="grading-txt">Grading your answer...</div>
+    </div>`;
+  wrap.appendChild(card);
+  app.appendChild(wrap);
+}
+
+function renderResult(){
+  const rule=st.queue[st.idx];
+  const r=st.result;
+  const s=r.score;
+  const isLast=st.idx+1>=st.queue.length;
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+    <div class="result-header">
+      <div class="score-ring" style="background:${sc(s)}18;border:2px solid ${sc(s)}55">
+        <span class="score-big" style="color:${sc(s)}">${s}</span>
+        <span class="score-lbl" style="color:${sc(s)}">${sl(s)}</span>
+      </div>
+      <div>
+        <div class="result-rule">FRE ${rule}</div>
+        <div class="result-feedback">${r.feedback}</div>
+      </div>
+    </div>
+    <hr>
+    <div class="lbl">Actual rule text</div>
+    <div class="text-box">${r.ruleText}</div>
+    <div class="lbl">Your answer</div>
+    <div class="text-box muted">${r.userAnswer||'<em>No answer</em>'}</div>
+    <div class="next-row">
+      <button class="btn btn-primary" id="nxt">${isLast?'See results →':'Next rule →'}</button>
+    </div>`;
+  app.appendChild(card);
+  document.getElementById('nxt').onclick=next;
+}
+
+function renderSummary(){
+  const avg=Math.round(st.scores.reduce((s,r)=>s+r.score,0)/st.scores.length);
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+    <div class="badge">Session complete</div>
+    <h2>Results</h2>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-n" style="color:${sc(avg)}">${avg}</div><div class="stat-l">Average score</div></div>
+      <div class="stat-box"><div class="stat-n">${st.scores.length}</div><div class="stat-l">Rules practiced</div></div>
+      <div class="stat-box"><div class="stat-n">${st.scores.filter(s=>s.score>=75).length}</div><div class="stat-l">Scored ≥ 75</div></div>
+    </div>
+    <hr>
+    <div class="lbl" style="margin-bottom:10px">Breakdown</div>
+    <div class="score-list" id="slist"></div>
+    <div class="btn-row">
+      <button class="btn" id="home-b">← Home</button>
+      <button class="btn btn-primary" id="again-b">New session →</button>
+    </div>`;
+  app.appendChild(card);
+  const sl=document.getElementById('slist');
+  st.scores.forEach(s=>{
+    const row=document.createElement('div');
+    row.className='score-row';
+    row.innerHTML=`
+      <span class="score-rule">FRE ${s.rule}</span>
+      <div class="score-track"><div class="score-fill" style="width:${s.score}%;background:${sc(s.score)}"></div></div>
+      <span class="score-pill" style="background:${sc(s.score)}18;color:${sc(s.score)}">${s.score}</span>`;
+    sl.appendChild(row);
+  });
+  document.getElementById('home-b').onclick=()=>{st.screen='home';render()};
+  document.getElementById('again-b').onclick=startSession;
+}
+
+function startSession(){
+  st.queue=shuffle(ALL_RULES).slice(0,st.size);
+  st.idx=0;st.scores=[];st.result=null;
+  st.screen='quiz';render();
+}
+
+async function gradeAnswer(answer){
+  const rule=st.queue[st.idx];
+  st.screen='grading';render();
+  try{
+    const resp=await fetch('/api/grade',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({rule,answer})
+    });
+    if(!resp.ok) throw new Error('API error '+resp.status);
+    const parsed=await resp.json();
+    parsed.userAnswer=answer;
+    st.result=parsed;
+    st.scores.push({rule,score:parsed.score});
+    st.screen='result';
+  }catch(e){
+    console.error(e);
+    st.screen='quiz';render();
+    setTimeout(()=>{
+      const err=document.getElementById('err');
+      if(err){err.textContent='Grading failed — please try again.';err.style.display='block';}
+    },50);
+  }
+  render();
+}
+
+function next(){
+  st.idx+1>=st.queue.length?st.screen='summary':(st.idx++,st.result=null,st.screen='quiz');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
